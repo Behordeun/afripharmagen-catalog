@@ -78,7 +78,7 @@ def plot_gradient_bars(data: dict, output_dir: Path) -> None:
     colors = ["#d62728" if g >= 10 else "#1f77b4" for g in gradients]
 
     fig, ax = plt.subplots(figsize=(9, 5))
-    bars = ax.barh(range(len(labels)), gradients, color=colors, edgecolor="none")
+    ax.barh(range(len(labels)), gradients, color=colors, edgecolor="none")
     ax.set_yticks(range(len(labels)))
     ax.set_yticklabels(labels, fontsize=10, fontfamily="sans-serif")
     ax.set_xlabel("Frequency Gradient (percentage points)", fontsize=10,
