@@ -20,6 +20,18 @@ BENCHMARK = ROOT / "results" / "afripharmagen_benchmark.jsonl"
 VALIDATOR = ROOT / "analyses" / "allele_catalog" / "scripts" / "validate_catalog.py"
 
 POPULATIONS = {"YRI", "LWK", "GWD", "MSL", "ESN", "ACB", "ASW"}
+BENCHMARK_GENES = {
+    "CYP2B6",
+    "CYP2C19",
+    "CYP2C9",
+    "CYP2D6",
+    "CYP3A4",
+    "CYP3A5",
+    "DPYD",
+    "NAT2",
+    "TPMT",
+    "UGT1A1",
+}
 
 
 @pytest.fixture(scope="module")
@@ -58,7 +70,10 @@ def test_catalog_passes_schema_validator():
         capture_output=True,
         text=True,
     )
-    assert result.returncode == 0, result.stdout + result.stderr
+    output = result.stdout + result.stderr
+    assert result.returncode == 0, output
+    # The validator exits 0 on warnings, so check its verdict line too.
+    assert "PASSED — no issues found" in output, output
 
 
 def test_samples_are_661_unique_across_seven_populations(samples):
@@ -73,7 +88,7 @@ def test_benchmark_has_one_row_per_sample_and_gene(benchmark):
     assert len({(r["sample_id"], r["gene"]) for r in benchmark}) == 6610
     assert len({r["sample_id"] for r in benchmark}) == 661
     assert set(Counter(r["gene"] for r in benchmark).values()) == {661}
-    assert len(Counter(r["gene"] for r in benchmark)) == 10
+    assert {r["gene"] for r in benchmark} == BENCHMARK_GENES
 
 
 def test_benchmark_samples_match_sample_table(benchmark, samples):
@@ -86,7 +101,11 @@ def test_cyp2d6_carrier_counts_match_readme(benchmark):
     def carriers(allele: str) -> int:
         pattern = re.escape(allele) + r"(?!\d)"
         return sum(
-            1 for r in benchmark if r["gene"] == "CYP2D6" and re.search(pattern, r["diplotype"])
+            1
+            for r in benchmark
+            if r["gene"] == "CYP2D6"
+            and r.get("diplotype")
+            and re.search(pattern, r["diplotype"])
         )
 
     assert carriers("*17") == 243
