@@ -8,7 +8,7 @@ Curated pharmacogenomic data and reproducible analyses for sub-Saharan African p
 
 Core datasets:
 
-- `alleles/african_alleles.json` - Machine-readable catalog of 10 clinically actionable pharmacogenomic alleles across 6 genes, with African-specific frequency ranges, functional annotations, and evidence levels.
+- `alleles/african_alleles.json` - Machine-readable catalog of 9 clinically actionable pharmacogenomic alleles across 6 genes, with African-specific frequency ranges, functional annotations, and evidence levels.
 - `samples/1000g_african_samples.tsv` - Population metadata for 661 samples from seven 1000 Genomes Project African populations (YRI, LWK, GWD, MSL, ESN, ACB, ASW).
 
 ### results/

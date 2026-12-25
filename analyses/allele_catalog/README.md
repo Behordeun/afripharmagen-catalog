@@ -20,9 +20,9 @@ Each entry in `data/alleles/african_alleles.json` contains:
 | in_pharmvar | boolean | Whether allele is cataloged in PharmVar |
 | notes | string | Clinical context and curation notes |
 
-## Current Catalog (v0.1.0)
+## Current Catalog (v0.2.0)
 
-8 alleles across 5 genes: CYP2D6*17, *29, *45; CYP2B6*6, *18; CYP2C19*9; CYP3A5*1; NAT2*14.
+9 alleles across 6 genes: CYP2D6*17, *29, *45; CYP2B6*6, *18; CYP2C19*9; CYP2C9*8; CYP3A5*1; NAT2*14.
 
 ## Scripts
 
